@@ -1,6 +1,6 @@
 id=mali_panvk_mt6789
 name=Mali PanVK Systemless Driver (MT6789/MT8781)
-version=v1.6.0-r10
-versionCode=16010
-author=JimVulkan
-description=Systemlessly replaces 64-bit /vendor/lib64/hw/mt6789/vulkan.mali.so with JimVulkan/mali-panvk r10 (Mesa 27.0.0-devel) with 120s bootloop failsafe.
+version=v2.0.0
+versionCode=20000
+author=faux123
+description=Systemlessly replaces 64-bit /vendor/lib64/hw/mt6789/vulkan.mali.so with panvk-faux123 universal v2.0.0 (Mesa 26.3.0-devel) with 120s bootloop failsafe.

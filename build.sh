@@ -2,14 +2,14 @@
 set -euo pipefail
 
 ROOT_DIR=$(cd "$(dirname "$0")" && pwd)
-RELEASE_TAG="v1.6.0"
-UPSTREAM_ZIP="mali-panvk-27.0.0-devel-r10.zip"
-UPSTREAM_URL="https://github.com/JimVulkan/mali-panvk/releases/download/${RELEASE_TAG}/${UPSTREAM_ZIP}"
-UPSTREAM_SHA256="7e97db4d79d81ec9461d1e0676b62a865561cb56e21c151693aa25ffbe749f1c"
+RELEASE_TAG="v2.0.0"
+UPSTREAM_ZIP="panvk_faux123_universal_${RELEASE_TAG}.adpkg.zip"
+UPSTREAM_URL="https://github.com/faux123/panvk-faux123-driver-ace/releases/download/${RELEASE_TAG}/${UPSTREAM_ZIP}"
+UPSTREAM_SHA256="8f22191c20683d75e83bcd975a9263e1d24467a8ae8cc29df7d6b946ef425f1b"
 
 CACHE_ZIP="${ROOT_DIR}/cache/${UPSTREAM_ZIP}"
 STAGE_DIR="${ROOT_DIR}/build/stage"
-OUT_ZIP="${ROOT_DIR}/dist/mali-panvk-${RELEASE_TAG}-r10-mt6789-sukisu.zip"
+OUT_ZIP="${ROOT_DIR}/dist/panvk-faux123-${RELEASE_TAG}-mt6789-sukisu.zip"
 
 mkdir -p "${ROOT_DIR}/cache" "${ROOT_DIR}/dist"
 
@@ -32,13 +32,13 @@ cp -a "${ROOT_DIR}/module/." "${STAGE_DIR}/"
 chmod 0755 "${STAGE_DIR}/post-fs-data.sh" "${STAGE_DIR}/service.sh"
 
 unzip -p "${CACHE_ZIP}" libvulkan_panfrost.so > "${STAGE_DIR}/system/vendor/lib64/hw/mt6789/vulkan.mali.so"
-unzip -p "${CACHE_ZIP}" NOTICE.txt > "${STAGE_DIR}/NOTICE.txt"
-chmod 0644 "${STAGE_DIR}/system/vendor/lib64/hw/mt6789/vulkan.mali.so" "${STAGE_DIR}/NOTICE.txt"
+unzip -p "${CACHE_ZIP}" meta.json > "${STAGE_DIR}/meta.json"
+chmod 0644 "${STAGE_DIR}/system/vendor/lib64/hw/mt6789/vulkan.mali.so" "${STAGE_DIR}/meta.json" "${STAGE_DIR}/LICENSE"
 
 # Verify aarch64 ELF + Android HAL_MODULE_INFO_SYM (HMI)
 SO="${STAGE_DIR}/system/vendor/lib64/hw/mt6789/vulkan.mali.so"
-readelf -h "$SO" | grep -q "AArch64"
-nm -D --defined-only "$SO" | grep -q " D HMI$"
+LC_ALL=C readelf -h "$SO" | grep -q "AArch64"
+LC_ALL=C nm -D --defined-only "$SO" | grep -q " D HMI$"
 
 rm -f "${OUT_ZIP}"
 (cd "${STAGE_DIR}" && zip -r -9 "${OUT_ZIP}" .)
